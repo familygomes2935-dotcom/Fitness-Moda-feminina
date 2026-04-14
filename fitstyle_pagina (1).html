@@ -1,0 +1,1945 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FitStyle — Moda Feminina para Academia</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;600;700;900&family=Raleway:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #E91E8C;
+    --pink-dark: #B5006E;
+    --pink-light: #FF6DBF;
+    --orange: #FF5722;
+    --orange-light: #FF8A65;
+    --yellow: #FFD600;
+    --dark: #1A1A2E;
+    --dark2: #16213E;
+    --white: #FFFFFF;
+    --gray-light: #F5F5F5;
+    --gray: #BDBDBD;
+    --text-dark: #1A1A2E;
+    --green: #00C853;
+    --green-dark: #009624;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Montserrat', sans-serif; background: var(--dark); color: var(--white); overflow-x: hidden; }
+
+  /* ========== ANNOUNCEMENT BAR ========== */
+  #announcement-bar {
+    background: linear-gradient(90deg, var(--pink-dark), var(--pink), var(--orange), var(--pink), var(--pink-dark));
+    background-size: 300% 100%;
+    animation: gradientShift 4s ease infinite;
+    padding: 10px 24px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: white;
+    position: relative;
+    z-index: 200;
+    cursor: pointer;
+  }
+  #announcement-bar[contenteditable="true"] { outline: 2px dashed rgba(255,214,0,0.6); }
+  @keyframes gradientShift {
+    0%,100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  #announcement-bar .pulse-dot {
+    display: inline-block;
+    width: 8px; height: 8px;
+    background: var(--yellow);
+    border-radius: 50%;
+    margin-right: 8px;
+    animation: pulse 1.5s ease infinite;
+  }
+  @keyframes pulse {
+    0%,100% { transform: scale(1); opacity:1; }
+    50% { transform: scale(1.4); opacity:0.7; }
+  }
+
+  /* ========== EDITOR TOOLBAR ========== */
+  #editor-toolbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 9999;
+    background: linear-gradient(90deg, #1A1A2E, #16213E);
+    border-bottom: 2px solid var(--pink);
+    padding: 8px 16px;
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  }
+  #editor-toolbar.hidden { display: none; }
+  .editor-label { font-size: 11px; font-weight: 700; color: var(--yellow); text-transform: uppercase; letter-spacing: 2px; margin-right: 4px; }
+  .tb-btn {
+    background: rgba(233,30,140,0.15); border: 1px solid var(--pink);
+    color: var(--white); padding: 5px 12px; border-radius: 20px;
+    font-size: 11px; font-weight: 600; cursor: pointer; transition: all 0.2s;
+    font-family: 'Montserrat', sans-serif; text-transform: uppercase; letter-spacing: 1px;
+  }
+  .tb-btn:hover { background: var(--pink); transform: translateY(-1px); }
+  .tb-btn.danger { border-color: var(--orange); }
+  .tb-btn.danger:hover { background: var(--orange); }
+  .tb-btn.success { border-color: #4CAF50; }
+  .tb-btn.success:hover { background: #4CAF50; }
+  .tb-btn.download { border-color: var(--yellow); color: var(--yellow); }
+  .tb-btn.download:hover { background: var(--yellow); color: var(--dark); }
+  .tb-sep { width: 1px; height: 24px; background: rgba(255,255,255,0.2); margin: 0 4px; }
+  #edit-mode-badge { background: var(--pink); color: white; font-size: 10px; font-weight: 700; padding: 2px 10px; border-radius: 20px; text-transform: uppercase; letter-spacing: 1px; }
+
+  /* Toolbar row 2 */
+  #editor-toolbar-row2 {
+    position: fixed; top: 46px; left: 0; right: 0; z-index: 9998;
+    background: rgba(22,33,62,0.97);
+    border-bottom: 1px solid rgba(233,30,140,0.2);
+    padding: 6px 16px;
+    display: none; align-items: center; gap: 10px; flex-wrap: wrap;
+  }
+  #editor-toolbar-row2.visible { display: flex; }
+
+  #view-toggle-btn {
+    position: fixed; bottom: 24px; right: 24px; z-index: 9998;
+    background: linear-gradient(135deg, var(--pink), var(--orange));
+    color: white; border: none; border-radius: 50px; padding: 12px 20px;
+    font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 700;
+    cursor: pointer; box-shadow: 0 4px 20px rgba(233,30,140,0.4);
+    text-transform: uppercase; letter-spacing: 1px; transition: all 0.3s;
+  }
+  #view-toggle-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(233,30,140,0.5); }
+
+  /* ========== TOP BAR ========== */
+  #topbar {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(26,26,46,0.97); backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(233,30,140,0.3);
+    padding: 0 24px; transition: top 0.3s;
+  }
+  #topbar.with-editor { top: 46px; }
+  .topbar-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .logo { font-family: 'Bebas Neue', cursive; font-size: 28px; color: var(--white); letter-spacing: 3px; cursor: pointer; }
+  .logo span { color: var(--pink); }
+  .nav-cats { display: flex; gap: 4px; }
+  .nav-cat {
+    padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 600;
+    cursor: pointer; text-transform: uppercase; letter-spacing: 1px; border: 1px solid transparent;
+    transition: all 0.2s; color: var(--gray);
+  }
+  .nav-cat:hover, .nav-cat.active { background: rgba(233,30,140,0.15); border-color: var(--pink); color: var(--white); }
+  .social-icons { display: flex; gap: 10px; }
+  .social-icon {
+    width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: all 0.2s; text-decoration: none; font-size: 16px;
+  }
+  .social-icon.ig { background: linear-gradient(135deg, #fd5949, #d6249f, #285AEB); }
+  .social-icon.wa { background: #25D366; }
+  .social-icon:hover { transform: scale(1.1); }
+
+  /* ========== HERO ========== */
+  #hero {
+    position: relative; height: 100vh; min-height: 600px;
+    overflow: hidden; display: flex; align-items: center; justify-content: center;
+  }
+  .bg-slideshow { position: absolute; inset: 0; z-index: 0; }
+  .bg-slide {
+    position: absolute; inset: 0;
+    background-size: cover; background-position: center top; background-repeat: no-repeat;
+    opacity: 0; transform: scale(1.08);
+    transition: opacity 1.4s ease, transform 6s ease;
+    will-change: opacity, transform;
+  }
+  .bg-slide.active { opacity: 1; transform: scale(1.0); }
+  .bg-overlay {
+    position: absolute; inset: 0; z-index: 1;
+    background: linear-gradient(180deg, rgba(26,26,46,0.35) 0%, rgba(26,26,46,0.55) 40%, rgba(26,26,46,0.85) 100%);
+  }
+  .bg-brand-overlay {
+    position: absolute; inset: 0; z-index: 2;
+    background: linear-gradient(135deg, rgba(233,30,140,0.12) 0%, transparent 50%, rgba(255,87,34,0.08) 100%);
+  }
+  .hero-content {
+    position: relative; z-index: 10; text-align: center; padding: 0 24px;
+    max-width: 800px; animation: heroFadeIn 1s ease 0.3s both;
+  }
+  @keyframes heroFadeIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  .hero-tag {
+    display: inline-block; background: var(--pink); color: white;
+    font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+    padding: 6px 18px; border-radius: 20px; margin-bottom: 20px;
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', cursive; font-size: clamp(52px, 10vw, 100px);
+    line-height: 0.9; color: white; margin-bottom: 12px; letter-spacing: 2px;
+    text-shadow: 0 4px 30px rgba(0,0,0,0.6);
+  }
+  .hero-title .accent { color: var(--pink-light); display: block; }
+  .hero-subtitle {
+    font-family: 'Raleway', sans-serif; font-style: italic;
+    font-size: clamp(16px, 2.5vw, 22px); color: rgba(255,255,255,0.9);
+    margin-bottom: 30px; font-weight: 400; line-height: 1.5;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.5);
+  }
+  .hero-cta { display: inline-flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--pink), var(--orange));
+    color: white; padding: 14px 32px; border-radius: 50px; font-weight: 700;
+    font-size: 13px; text-transform: uppercase; letter-spacing: 2px; cursor: pointer;
+    border: none; font-family: 'Montserrat', sans-serif; transition: all 0.3s;
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(233,30,140,0.4); }
+  .btn-outline {
+    background: transparent; color: white; padding: 14px 32px; border-radius: 50px;
+    font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 2px;
+    cursor: pointer; border: 2px solid rgba(255,255,255,0.6); font-family: 'Montserrat', sans-serif;
+    transition: all 0.3s;
+  }
+  .btn-outline:hover { border-color: white; background: rgba(255,255,255,0.1); }
+  .carousel-dots {
+    position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+    z-index: 10; display: flex; gap: 8px;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.4); cursor: pointer; transition: all 0.3s; }
+  .dot.active { background: var(--pink); width: 24px; border-radius: 4px; }
+  .carousel-arrow {
+    position: absolute; top: 50%; transform: translateY(-50%); z-index: 10;
+    background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3);
+    color: white; width: 44px; height: 44px; border-radius: 50%;
+    font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s; backdrop-filter: blur(4px);
+  }
+  .carousel-arrow:hover { background: var(--pink); border-color: var(--pink); }
+  .carousel-arrow.left { left: 24px; }
+  .carousel-arrow.right { right: 24px; }
+  .slide-counter {
+    position: absolute; bottom: 30px; right: 30px; z-index: 10;
+    font-family: 'Bebas Neue', cursive; font-size: 16px; letter-spacing: 2px; color: rgba(255,255,255,0.5);
+  }
+  .slide-counter .current { color: var(--pink); font-size: 22px; }
+
+  /* ========== PROMO COUNTDOWN BANNER ========== */
+  #promo-countdown {
+    background: linear-gradient(135deg, #0D0D1A, #1A1A2E);
+    border-top: 2px solid var(--pink);
+    border-bottom: 2px solid var(--pink);
+    padding: 20px 24px;
+    text-align: center;
+  }
+  .promo-inner { max-width: 900px; margin: 0 auto; display: flex; align-items: center; justify-content: center; gap: 30px; flex-wrap: wrap; }
+  .promo-text-block { text-align: left; }
+  .promo-label { font-size: 11px; font-weight: 700; color: var(--pink); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 4px; }
+  .promo-headline { font-family: 'Bebas Neue', cursive; font-size: 28px; letter-spacing: 2px; color: white; }
+  .promo-headline span { color: var(--yellow); }
+  .countdown-blocks { display: flex; gap: 10px; }
+  .countdown-block {
+    background: rgba(233,30,140,0.15); border: 1px solid rgba(233,30,140,0.4);
+    border-radius: 10px; padding: 10px 16px; text-align: center; min-width: 64px;
+  }
+  .countdown-num { font-family: 'Bebas Neue', cursive; font-size: 34px; color: var(--yellow); line-height: 1; }
+  .countdown-label { font-size: 9px; font-weight: 700; color: var(--gray); text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
+  .promo-cta-btn {
+    background: linear-gradient(135deg, var(--yellow), #FFA000);
+    color: #1A1A2E; padding: 14px 28px; border-radius: 50px; font-weight: 900;
+    font-size: 13px; text-transform: uppercase; letter-spacing: 2px; cursor: pointer;
+    border: none; font-family: 'Montserrat', sans-serif; transition: all 0.3s;
+    white-space: nowrap;
+  }
+  .promo-cta-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(255,214,0,0.35); }
+
+  /* ========== SECTION HEADER ========== */
+  .section-header { text-align: center; padding: 60px 24px 40px; max-width: 1200px; margin: 0 auto; }
+  .section-tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--pink); margin-bottom: 12px; }
+  .section-title { font-family: 'Bebas Neue', cursive; font-size: clamp(36px, 5vw, 60px); color: white; letter-spacing: 2px; line-height: 1; }
+  .section-title .accent { color: var(--pink-light); }
+  .section-line { width: 60px; height: 3px; background: linear-gradient(90deg, var(--pink), var(--orange)); margin: 16px auto 0; border-radius: 2px; }
+
+  /* ========== PRODUCTS ========== */
+  #products-section { background: var(--dark); padding-bottom: 60px; }
+  .products-grid {
+    max-width: 1200px; margin: 0 auto; padding: 0 24px;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px;
+  }
+  .product-card {
+    background: var(--dark2); border-radius: 16px; overflow: hidden;
+    border: 1px solid rgba(233,30,140,0.15); transition: all 0.3s; position: relative;
+  }
+  .product-card:hover { transform: translateY(-6px); border-color: rgba(233,30,140,0.5); box-shadow: 0 20px 40px rgba(233,30,140,0.15); }
+  .product-img-wrap { position: relative; aspect-ratio: 3/4; overflow: hidden; background: rgba(255,255,255,0.05); }
+  .product-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; display: block; }
+  .product-card:hover .product-img { transform: scale(1.05); }
+  .product-img-placeholder {
+    width: 100%; height: 100%; display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.3); font-size: 13px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 1px; gap: 8px;
+  }
+  .product-img-placeholder .icon { font-size: 40px; opacity: 0.4; }
+  .change-img-btn {
+    position: absolute; inset: 0; background: rgba(0,0,0,0.5);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    opacity: 0; transition: opacity 0.3s; cursor: pointer; gap: 8px;
+    font-size: 13px; font-weight: 700; color: white; text-transform: uppercase; letter-spacing: 1px;
+  }
+  .change-img-btn span { font-size: 28px; }
+  .edit-mode .change-img-btn { opacity: 1; }
+  .product-badge {
+    position: absolute; top: 12px; left: 12px;
+    background: linear-gradient(135deg, var(--pink), var(--orange));
+    color: white; font-size: 10px; font-weight: 700; padding: 4px 10px;
+    border-radius: 20px; text-transform: uppercase; letter-spacing: 1px; z-index: 2;
+    cursor: pointer;
+  }
+  .edit-mode .product-badge:hover { outline: 2px dashed var(--yellow); }
+  .discount-badge {
+    position: absolute; top: 12px; right: 12px;
+    background: var(--yellow); color: #1A1A2E;
+    font-size: 12px; font-weight: 900; padding: 4px 10px;
+    border-radius: 20px; text-transform: uppercase; letter-spacing: 1px; z-index: 2;
+  }
+  .product-body { padding: 16px; }
+  .product-name {
+    font-size: 15px; font-weight: 700; color: white; margin-bottom: 6px;
+    letter-spacing: 0.5px; text-transform: uppercase;
+  }
+  .product-name[contenteditable="true"] { outline: 1px solid var(--pink); border-radius: 4px; padding: 2px 4px; background: rgba(233,30,140,0.05); }
+  .product-desc { font-size: 12px; color: var(--gray); margin-bottom: 12px; line-height: 1.5; }
+  .product-desc[contenteditable="true"] { outline: 1px solid rgba(233,30,140,0.4); border-radius: 4px; padding: 2px 4px; }
+
+  /* PRICE BLOCK */
+  .price-block { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+  .price-original { font-size: 13px; color: var(--gray); text-decoration: line-through; font-weight: 600; }
+  .price-sale { font-size: 22px; font-weight: 900; color: var(--pink-light); line-height: 1; }
+  .price-installment { font-size: 11px; color: rgba(255,255,255,0.5); width: 100%; margin-top: 2px; }
+  .price-edit-btn {
+    background: none; border: 1px dashed rgba(233,30,140,0.4); color: var(--pink-light);
+    font-size: 10px; padding: 2px 8px; border-radius: 10px; cursor: pointer;
+    font-family: 'Montserrat', sans-serif; font-weight: 600; display: none;
+  }
+  .edit-mode .price-edit-btn { display: inline-block; }
+
+  .sizes-label { font-size: 10px; font-weight: 600; color: var(--pink); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+  .sizes { display: flex; gap: 6px; flex-wrap: wrap; }
+  .size-tag {
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.7); font-size: 11px; font-weight: 600;
+    padding: 3px 10px; border-radius: 6px; cursor: pointer; transition: all 0.2s;
+  }
+  .size-tag:hover, .size-tag.active { background: var(--pink); border-color: var(--pink); color: white; }
+  .edit-mode .sizes-edit-btn { display: inline-block !important; }
+  .sizes-edit-btn {
+    display: none; background: none; border: 1px dashed rgba(255,214,0,0.4); color: var(--yellow);
+    font-size: 10px; padding: 2px 8px; border-radius: 10px; cursor: pointer;
+    font-family: 'Montserrat', sans-serif; font-weight: 600; margin-left: 4px; margin-bottom: 6px;
+  }
+
+  /* WHATSAPP BUY BUTTON */
+  .buy-wa-btn {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; margin-top: 14px; padding: 11px;
+    background: linear-gradient(135deg, #25D366, #128C7E);
+    border: none; border-radius: 10px; color: white; font-size: 13px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 1px; cursor: pointer;
+    font-family: 'Montserrat', sans-serif; transition: all 0.3s; text-decoration: none;
+  }
+  .buy-wa-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(37,211,102,0.3); }
+  .buy-wa-btn svg { flex-shrink: 0; }
+
+  .product-actions { padding: 12px 16px; border-top: 1px solid rgba(255,255,255,0.06); display: none; gap: 6px; flex-wrap: wrap; }
+  .edit-mode .product-actions { display: flex; }
+  .act-btn {
+    flex: 1; min-width: 60px; padding: 8px; border-radius: 8px; font-size: 11px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.5px; cursor: pointer; border: none;
+    font-family: 'Montserrat', sans-serif; transition: all 0.2s;
+  }
+  .act-btn.edit-name { background: rgba(233,30,140,0.15); color: var(--pink-light); border: 1px solid rgba(233,30,140,0.3); }
+  .act-btn.edit-name:hover { background: rgba(233,30,140,0.3); }
+  .act-btn.edit-photo { background: rgba(255,87,34,0.15); color: var(--orange-light); border: 1px solid rgba(255,87,34,0.3); }
+  .act-btn.edit-photo:hover { background: rgba(255,87,34,0.3); }
+  .act-btn.edit-desc { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.7); border: 1px solid rgba(255,255,255,0.2); }
+  .act-btn.edit-desc:hover { background: rgba(255,255,255,0.15); }
+
+  /* ========== ADD PRODUCT ========== */
+  .add-product-card {
+    background: rgba(233,30,140,0.05); border-radius: 16px; overflow: hidden;
+    border: 2px dashed rgba(233,30,140,0.3); display: none; flex-direction: column;
+    align-items: center; justify-content: center; cursor: pointer;
+    min-height: 420px; transition: all 0.3s; gap: 12px;
+    font-size: 13px; font-weight: 600; color: rgba(233,30,140,0.6);
+    text-transform: uppercase; letter-spacing: 1px;
+    animation: pulse-border 2s infinite;
+  }
+  .add-product-card:hover { background: rgba(233,30,140,0.1); border-color: var(--pink); color: var(--pink); }
+  .add-product-card .plus { font-size: 40px; }
+  .edit-mode .add-product-card { display: flex; }
+  @keyframes pulse-border { 0%,100% { border-color: rgba(233,30,140,0.3); } 50% { border-color: rgba(233,30,140,0.8); } }
+
+  /* ========== FILTER BAR ========== */
+  .filter-bar {
+    max-width: 1200px; margin: 0 auto; padding: 0 24px 30px;
+    display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;
+  }
+  .filter-btn {
+    padding: 8px 20px; border-radius: 30px; font-size: 12px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 1px; cursor: pointer; border: 1px solid rgba(255,255,255,0.15);
+    background: transparent; color: rgba(255,255,255,0.6); font-family: 'Montserrat', sans-serif;
+    transition: all 0.2s;
+  }
+  .filter-btn:hover, .filter-btn.active { background: var(--pink); border-color: var(--pink); color: white; }
+
+  /* ========== WHY US SECTION ========== */
+  #why-us {
+    background: linear-gradient(180deg, #0D0D1A 0%, #16213E 100%);
+    padding: 60px 24px;
+    border-top: 1px solid rgba(233,30,140,0.2);
+    border-bottom: 1px solid rgba(233,30,140,0.2);
+  }
+  .why-grid {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px;
+    margin-top: 40px;
+  }
+  .why-card {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(233,30,140,0.2);
+    border-radius: 16px; padding: 28px 22px; text-align: center;
+    transition: all 0.3s;
+  }
+  .why-card:hover { border-color: var(--pink); transform: translateY(-4px); background: rgba(233,30,140,0.06); }
+  .why-icon {
+    width: 64px; height: 64px; margin: 0 auto 16px;
+    background: linear-gradient(135deg, rgba(233,30,140,0.2), rgba(255,87,34,0.2));
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+  }
+  .why-title { font-family: 'Bebas Neue', cursive; font-size: 20px; letter-spacing: 1.5px; color: white; margin-bottom: 8px; }
+  .why-desc { font-size: 12px; color: var(--gray); line-height: 1.6; }
+
+  /* ========== IMPACT BANNER (MIDPAGE) ========== */
+  #impact-banner {
+    position: relative; overflow: hidden;
+    padding: 80px 24px;
+    background: linear-gradient(135deg, #0D0D1A 0%, #1A1A2E 50%, #0D0D1A 100%);
+  }
+  .impact-bg-text {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    font-family: 'Bebas Neue', cursive; font-size: clamp(80px, 18vw, 200px);
+    color: rgba(233,30,140,0.04); white-space: nowrap; pointer-events: none;
+    letter-spacing: 10px; user-select: none;
+  }
+  .impact-content { max-width: 900px; margin: 0 auto; text-align: center; position: relative; z-index: 2; }
+  .impact-quote {
+    font-family: 'Raleway', sans-serif; font-style: italic;
+    font-size: clamp(22px, 4vw, 42px); color: white; line-height: 1.3;
+    margin-bottom: 20px; font-weight: 600;
+  }
+  .impact-quote .pink { color: var(--pink-light); }
+  .impact-sub { font-size: 13px; color: var(--gray); letter-spacing: 2px; text-transform: uppercase; }
+  .impact-divider { width: 80px; height: 2px; background: linear-gradient(90deg, transparent, var(--pink), transparent); margin: 20px auto; }
+
+  /* ========== TESTIMONIALS ========== */
+  #testimonials {
+    background: var(--dark);
+    padding: 60px 24px;
+  }
+  .testimonials-grid {
+    max-width: 1100px; margin: 40px auto 0;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;
+  }
+  .testimonial-card {
+    background: var(--dark2); border-radius: 16px; padding: 24px;
+    border: 1px solid rgba(233,30,140,0.15); transition: all 0.3s; position: relative;
+  }
+  .testimonial-card:hover { border-color: rgba(233,30,140,0.4); transform: translateY(-3px); }
+  .testimonial-card::before {
+    content: '"'; position: absolute; top: 10px; left: 20px;
+    font-family: 'Bebas Neue', cursive; font-size: 80px; color: rgba(233,30,140,0.15); line-height: 1;
+  }
+  .stars { color: var(--yellow); font-size: 16px; margin-bottom: 12px; letter-spacing: 2px; }
+  .testimonial-text { font-size: 13px; color: rgba(255,255,255,0.8); line-height: 1.7; margin-bottom: 16px; font-style: italic; }
+  .testimonial-text[contenteditable="true"] { outline: 1px solid rgba(233,30,140,0.4); border-radius: 4px; padding: 4px; }
+  .testimonial-author { display: flex; align-items: center; gap: 10px; }
+  .author-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--pink), var(--orange));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; font-weight: 700; color: white; flex-shrink: 0;
+  }
+  .author-name { font-size: 13px; font-weight: 700; color: white; }
+  .author-name[contenteditable="true"] { outline: 1px solid rgba(233,30,140,0.4); border-radius: 3px; padding: 1px 4px; }
+  .author-handle { font-size: 11px; color: var(--pink); }
+  .author-handle[contenteditable="true"] { outline: 1px solid rgba(233,30,140,0.4); border-radius: 3px; padding: 1px 4px; }
+  /* Testimonial delete btn */
+  .test-del-btn {
+    position: absolute; top: 10px; right: 10px;
+    display: none; background: rgba(220,53,69,0.2); border: 1px solid rgba(220,53,69,0.4);
+    color: #ff6b6b; border-radius: 20px; padding: 3px 10px; font-size: 11px; font-weight: 700;
+    cursor: pointer; font-family: 'Montserrat', sans-serif;
+  }
+  .edit-mode .test-del-btn { display: block; }
+
+  /* ========== BEFORE/AFTER STATS ========== */
+  #stats-section {
+    background: linear-gradient(135deg, rgba(233,30,140,0.12), rgba(255,87,34,0.08));
+    border-top: 1px solid rgba(233,30,140,0.2);
+    border-bottom: 1px solid rgba(233,30,140,0.2);
+    padding: 50px 24px;
+  }
+  .stats-inner {
+    max-width: 1000px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 30px; text-align: center;
+  }
+  .stat-item {}
+  .stat-num {
+    font-family: 'Bebas Neue', cursive; font-size: 60px; color: white; line-height: 1;
+    background: linear-gradient(135deg, var(--pink-light), var(--yellow));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .stat-num[contenteditable="true"] { outline: 1px solid var(--yellow); border-radius: 4px; padding: 2px 4px; -webkit-text-fill-color: transparent; }
+  .stat-label { font-size: 12px; font-weight: 700; color: var(--gray); text-transform: uppercase; letter-spacing: 2px; margin-top: 4px; }
+  .stat-label[contenteditable="true"] { outline: 1px solid rgba(255,255,255,0.3); border-radius: 3px; padding: 1px 4px; }
+
+  /* ========== HOW TO ORDER ========== */
+  #how-to-order {
+    background: var(--dark2);
+    padding: 60px 24px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+  .steps-grid {
+    max-width: 1000px; margin: 40px auto 0;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px; position: relative;
+  }
+  .step-card {
+    text-align: center; padding: 24px 16px; position: relative;
+  }
+  .step-num {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--pink), var(--orange));
+    font-family: 'Bebas Neue', cursive; font-size: 26px; color: white;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 16px;
+  }
+  .step-title { font-size: 14px; font-weight: 700; color: white; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+  .step-desc { font-size: 12px; color: var(--gray); line-height: 1.6; }
+  .step-arrow {
+    position: absolute; right: -10px; top: 28px;
+    font-size: 24px; color: rgba(233,30,140,0.4);
+    font-family: 'Bebas Neue', cursive;
+  }
+
+  /* ========== INSTAGRAM FEED MOCKUP ========== */
+  #ig-feed {
+    background: var(--dark);
+    padding: 60px 24px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+  .ig-feed-grid {
+    max-width: 1100px; margin: 40px auto 0;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 6px;
+  }
+  .ig-post {
+    aspect-ratio: 1; overflow: hidden; position: relative;
+    cursor: pointer; border-radius: 8px;
+    background: rgba(255,255,255,0.05);
+  }
+  .ig-post:hover .ig-post-overlay { opacity: 1; }
+  .ig-post-img { width: 100%; height: 100%; object-fit: cover; }
+  .ig-post-placeholder {
+    width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+    font-size: 32px; opacity: 0.3;
+  }
+  .ig-post-overlay {
+    position: absolute; inset: 0;
+    background: rgba(233,30,140,0.6);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; transition: all 0.3s;
+    font-size: 28px;
+  }
+  .ig-post-edit-btn {
+    position: absolute; inset: 0; background: rgba(0,0,0,0.55);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    opacity: 0; transition: opacity 0.3s; cursor: pointer; gap: 6px;
+    font-size: 12px; font-weight: 700; color: white; text-transform: uppercase; letter-spacing: 1px;
+  }
+  .ig-post-edit-btn span { font-size: 24px; }
+  .edit-mode .ig-post-edit-btn { opacity: 1; }
+  .ig-cta {
+    text-align: center; margin-top: 30px;
+  }
+  .ig-follow-btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: linear-gradient(135deg, #fd5949, #d6249f, #285AEB);
+    color: white; padding: 14px 32px; border-radius: 50px; font-weight: 700;
+    font-size: 13px; text-transform: uppercase; letter-spacing: 2px; cursor: pointer;
+    border: none; font-family: 'Montserrat', sans-serif; transition: all 0.3s; text-decoration: none;
+  }
+  .ig-follow-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(213,36,159,0.4); }
+
+  /* ========== MODAL ========== */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 9000;
+    display: none; align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--dark2); border-radius: 20px; padding: 30px;
+    max-width: 480px; width: 100%; border: 1px solid rgba(233,30,140,0.3);
+    position: relative; max-height: 90vh; overflow-y: auto;
+  }
+  .modal h3 { font-family: 'Bebas Neue', cursive; font-size: 28px; color: white; margin-bottom: 20px; letter-spacing: 2px; }
+  .modal input[type="text"], .modal input[type="url"], .modal input[type="number"] {
+    width: 100%; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 10px; padding: 12px 14px; color: white; font-size: 14px;
+    font-family: 'Montserrat', sans-serif; margin-bottom: 12px; outline: none;
+    transition: border-color 0.2s;
+  }
+  .modal input:focus { border-color: var(--pink); }
+  .modal label { font-size: 11px; font-weight: 700; color: var(--pink); text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 6px; margin-top: 4px; }
+  .modal select {
+    width: 100%; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 10px; padding: 12px 14px; color: white; font-size: 14px;
+    font-family: 'Montserrat', sans-serif; margin-bottom: 12px; outline: none;
+  }
+  .modal select option { background: #16213E; }
+  .modal-close { position: absolute; top: 16px; right: 16px; background: none; border: none; color: rgba(255,255,255,0.5); font-size: 22px; cursor: pointer; transition: color 0.2s; }
+  .modal-close:hover { color: white; }
+  .modal-actions { display: flex; gap: 10px; margin-top: 16px; }
+  .modal-btn {
+    flex: 1; padding: 12px; border-radius: 10px; font-weight: 700; font-size: 13px;
+    text-transform: uppercase; letter-spacing: 1px; cursor: pointer; border: none;
+    font-family: 'Montserrat', sans-serif; transition: all 0.2s;
+  }
+  .modal-btn.confirm { background: linear-gradient(135deg, var(--pink), var(--orange)); color: white; }
+  .modal-btn.cancel { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.7); }
+  .modal-btn:hover { opacity: 0.85; }
+  .share-link-box { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.15); border-radius: 10px; padding: 10px 14px; font-size: 12px; color: var(--gray); word-break: break-all; margin-bottom: 12px; }
+  .share-platforms { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+  .share-plat-btn {
+    flex: 1; min-width: 120px; padding: 10px; border-radius: 10px; font-size: 12px; font-weight: 700;
+    text-align: center; cursor: pointer; border: none; font-family: 'Montserrat', sans-serif;
+    text-transform: uppercase; letter-spacing: 1px; transition: all 0.2s; text-decoration: none;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .share-plat-btn.ig { background: linear-gradient(135deg, #fd5949, #d6249f, #285AEB); color: white; }
+  .share-plat-btn.wa { background: #25D366; color: white; }
+  .share-plat-btn.copy { background: rgba(255,255,255,0.1); color: white; border: 1px solid rgba(255,255,255,0.2); }
+  .share-plat-btn:hover { opacity: 0.85; transform: translateY(-2px); }
+
+  /* Promo edit in modal */
+  .promo-edit-row { display: flex; gap: 10px; align-items: center; margin-bottom: 12px; }
+  .promo-edit-row input { flex: 1; margin-bottom: 0 !important; }
+
+  /* Color picker */
+  .color-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .color-swatch {
+    width: 32px; height: 32px; border-radius: 50%; cursor: pointer;
+    border: 2px solid transparent; transition: all 0.2s;
+  }
+  .color-swatch:hover, .color-swatch.selected { border-color: white; transform: scale(1.15); }
+
+  /* Installment editor */
+  .installment-row { display: flex; gap: 8px; align-items: center; margin-bottom: 12px; }
+  .installment-row input { flex: 1; margin-bottom: 0 !important; }
+
+  /* ========== LOGO EDITOR ========== */
+  .logo-editable { cursor: pointer; }
+  .edit-mode .logo-editable:hover { outline: 2px dashed var(--yellow); border-radius: 4px; }
+
+  /* ========== TOAST ========== */
+  #toast {
+    position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%);
+    background: var(--dark2); border: 1px solid var(--pink); color: white;
+    padding: 12px 24px; border-radius: 30px; font-size: 13px; font-weight: 600;
+    z-index: 99999; opacity: 0; transition: opacity 0.3s; pointer-events: none; letter-spacing: 0.5px;
+  }
+  #toast.show { opacity: 1; }
+
+  /* ========== FOOTER ========== */
+  footer {
+    background: #0D0D1A; padding: 40px 24px;
+    border-top: 1px solid rgba(233,30,140,0.2); text-align: center;
+  }
+  .footer-logo { font-family: 'Bebas Neue', cursive; font-size: 36px; letter-spacing: 4px; margin-bottom: 10px; }
+  .footer-logo span { color: var(--pink); }
+  .footer-text { font-size: 12px; color: var(--gray); margin-bottom: 20px; }
+  .footer-social { display: flex; gap: 12px; justify-content: center; margin-bottom: 20px; }
+  .footer-links { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-bottom: 16px; }
+  .footer-links a { font-size: 11px; color: var(--gray); text-decoration: none; letter-spacing: 1px; text-transform: uppercase; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--pink); }
+
+  /* ========== RESPONSIVE ========== */
+  @media (max-width: 768px) {
+    .nav-cats { display: none; }
+    .hero-title { font-size: 52px; }
+    .promo-inner { flex-direction: column; gap: 16px; }
+    .step-arrow { display: none; }
+  }
+
+  /* ========== EDIT MODE ========== */
+  body.edit-mode .product-card { outline: 1px dashed rgba(255,214,0,0.2); }
+  body.edit-mode .product-card:hover { outline-color: rgba(255,214,0,0.5); }
+  [contenteditable="true"] { cursor: text; }
+  .file-input-hidden { display: none; }
+  .carousel-edit-btn {
+    position: absolute; top: 12px; right: 12px; z-index: 20;
+    background: rgba(233,30,140,0.8); border: none; color: white;
+    border-radius: 30px; padding: 6px 14px; font-size: 11px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 1px; cursor: pointer; display: none;
+    font-family: 'Montserrat', sans-serif; gap: 6px; align-items: center;
+  }
+  .edit-mode .carousel-edit-btn { display: flex; }
+  .hero-title[contenteditable="true"], .hero-subtitle[contenteditable="true"] {
+    outline: 2px solid var(--yellow); border-radius: 6px; padding: 4px 8px;
+    background: rgba(255,214,0,0.05); min-width: 100px; display: inline-block;
+  }
+
+  /* Hint bar in edit mode */
+  #edit-hint {
+    position: fixed; bottom: 24px; left: 24px; z-index: 9990;
+    background: rgba(26,26,46,0.95); border: 1px solid rgba(233,30,140,0.3);
+    border-radius: 12px; padding: 10px 16px; font-size: 11px; color: var(--gray);
+    display: none; max-width: 280px; line-height: 1.6;
+  }
+  .edit-mode #edit-hint { display: block; }
+  #edit-hint strong { color: var(--pink-light); }
+</style>
+</head>
+<body>
+
+<!-- ========== ANNOUNCEMENT BAR ========== -->
+<div id="announcement-bar">
+  <span class="pulse-dot"></span>
+  🔥 FRETE GRÁTIS acima de R$199 • Troca fácil em até 30 dias • Parcelamos em até 10x sem juros
+</div>
+
+<!-- ========== EDITOR TOOLBAR ========== -->
+<div id="editor-toolbar" class="hidden">
+  <span class="editor-label">✏️ Modo Editor</span>
+  <span id="edit-mode-badge">ATIVO</span>
+  <div class="tb-sep"></div>
+  <button class="tb-btn" onclick="toggleEditTexts()">📝 Textos Hero</button>
+  <button class="tb-btn" onclick="openHeroTextEdit()">🏷️ Frases Hero</button>
+  <button class="tb-btn" onclick="openAddProduct()">➕ Add Produto</button>
+  <button class="tb-btn" onclick="editInstagram()">📷 Instagram</button>
+  <button class="tb-btn" onclick="editWhatsapp()">💬 WhatsApp</button>
+  <button class="tb-btn" onclick="openPromoEdit()">🔥 Editar Promo</button>
+  <button class="tb-btn" onclick="openLogoEdit()">🏷️ Nome da Loja</button>
+  <button class="tb-btn" onclick="openAnnouncementEdit()">📢 Faixa Topo</button>
+  <button class="tb-btn" onclick="openTestimonialAdd()">⭐ Add Depoimento</button>
+  <div class="tb-sep"></div>
+  <button class="tb-btn success" onclick="saveAndPreview()">💾 Salvar</button>
+  <button class="tb-btn download" onclick="downloadHTML()">⬇️ Baixar HTML</button>
+  <button class="tb-btn" onclick="openShareModal()">🔗 Gerar Link</button>
+  <div class="tb-sep"></div>
+  <button class="tb-btn danger" onclick="exitEditMode()">👁️ Sair do Editor</button>
+</div>
+
+<!-- ========== TOP BAR ========== -->
+<nav id="topbar">
+  <div class="topbar-inner">
+    <div class="logo logo-editable" id="logo-text" onclick="editModeLogoClick()">FIT<span id="logo-accent">STYLE</span></div>
+    <div class="nav-cats" id="nav-cats">
+      <div class="nav-cat active" data-cat="all">Todos</div>
+      <div class="nav-cat" data-cat="short">Shorts</div>
+      <div class="nav-cat" data-cat="legging">Leggings</div>
+      <div class="nav-cat" data-cat="conjunto">Conjuntos</div>
+      <div class="nav-cat" data-cat="macacao">Macacão</div>
+      <div class="nav-cat" data-cat="novidades">Novidades ✨</div>
+    </div>
+    <div class="social-icons">
+      <a id="ig-link" href="#" class="social-icon ig" target="_blank" title="Instagram">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" stroke="white" stroke-width="2" fill="none"/><circle cx="12" cy="12" r="4" stroke="white" stroke-width="2" fill="none"/><circle cx="17.5" cy="6.5" r="1.5" fill="white"/></svg>
+      </a>
+      <a id="wa-link" href="#" class="social-icon wa" target="_blank" title="WhatsApp">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.558 4.118 1.532 5.845L.073 23.927a.5.5 0 00.614.614l6.082-1.459A11.944 11.944 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.97 0-3.807-.538-5.381-1.471l-.385-.232-3.99.958.958-3.99-.232-.385A9.956 9.956 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- ========== HERO ========== -->
+<section id="hero">
+  <div class="bg-slideshow" id="bgSlideshow"></div>
+  <div class="bg-overlay"></div>
+  <div class="bg-brand-overlay"></div>
+  <button class="carousel-arrow left" onclick="prevSlide()">&#8249;</button>
+  <button class="carousel-arrow right" onclick="nextSlide()">&#8250;</button>
+  <button class="carousel-edit-btn" id="slideEditBtn" onclick="document.getElementById('slideFileInput').click()">
+    📷 Trocar Imagem do Slide
+  </button>
+  <input type="file" class="file-input-hidden" id="slideFileInput" accept="image/*" onchange="changeSlideImage(event)">
+  <div class="hero-content" id="heroContent">
+    <div class="hero-tag" id="heroTag">Nova Coleção 2025</div>
+    <h1 class="hero-title" id="heroTitle">
+      VISTA-SE
+      <span class="accent" id="heroAccent">PARA VENCER</span>
+    </h1>
+    <p class="hero-subtitle" id="heroSubtitle">Moda fitness feminina que combina estilo, conforto e poder. Para a mulher que não para.</p>
+    <div class="hero-cta">
+      <button class="btn-primary" onclick="document.getElementById('products-section').scrollIntoView({behavior:'smooth'})">Ver Coleção</button>
+      <button class="btn-outline" id="heroWaBtn">Falar no WhatsApp</button>
+    </div>
+  </div>
+  <div class="carousel-dots" id="carouselDots"></div>
+  <div class="slide-counter" id="slideCounter">
+    <span class="current" id="counterCurrent">01</span> / <span id="counterTotal">06</span>
+  </div>
+</section>
+
+<!-- ========== PROMO COUNTDOWN ========== -->
+<section id="promo-countdown">
+  <div class="promo-inner">
+    <div class="promo-text-block">
+      <div class="promo-label" id="promoLabel">⚡ Oferta Relâmpago — Só até meia-noite!</div>
+      <div class="promo-headline">ATÉ <span id="promoPercent">40%</span> OFF em peças selecionadas</div>
+    </div>
+    <div class="countdown-blocks">
+      <div class="countdown-block">
+        <div class="countdown-num" id="cdHours">00</div>
+        <div class="countdown-label">Horas</div>
+      </div>
+      <div class="countdown-block">
+        <div class="countdown-num" id="cdMinutes">00</div>
+        <div class="countdown-label">Min</div>
+      </div>
+      <div class="countdown-block">
+        <div class="countdown-num" id="cdSeconds">00</div>
+        <div class="countdown-label">Seg</div>
+      </div>
+    </div>
+    <button class="promo-cta-btn" id="promoCTABtn" onclick="document.getElementById('products-section').scrollIntoView({behavior:'smooth'})">
+      🔥 APROVEITAR AGORA
+    </button>
+  </div>
+</section>
+
+<!-- ========== WHY US ========== -->
+<section id="why-us">
+  <div class="section-header" style="padding-bottom:0">
+    <div class="section-tag">✦ Nossos Diferenciais ✦</div>
+    <h2 class="section-title">POR QUE <span class="accent">NOS ESCOLHER?</span></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">🏆</div>
+      <div class="why-title">Qualidade Premium</div>
+      <div class="why-desc">Tecidos selecionados com compressão e modelagem superior. Produção nacional com controle de qualidade em cada peça.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🚚</div>
+      <div class="why-title">Entrega Rápida</div>
+      <div class="why-desc">Enviamos para todo o Brasil. Frete grátis em compras acima de R$199. Rastreamento em tempo real.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🔄</div>
+      <div class="why-title">Troca Garantida</div>
+      <div class="why-desc">Não ficou como esperava? Troca fácil em até 30 dias. Sua satisfação é nossa prioridade.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">💳</div>
+      <div class="why-title">Parcelas Sem Juros</div>
+      <div class="why-desc">Parcelamos em até 10x sem juros no cartão. Pague também via Pix com 5% de desconto extra.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== STATS ========== -->
+<section id="stats-section">
+  <div class="stats-inner" id="statsInner">
+    <div class="stat-item">
+      <div class="stat-num" id="stat1num">+5mil</div>
+      <div class="stat-label" id="stat1label">Clientes Satisfeitas</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" id="stat2num">98%</div>
+      <div class="stat-label" id="stat2label">Avaliações Positivas</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" id="stat3num">+200</div>
+      <div class="stat-label" id="stat3label">Modelos no Catálogo</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" id="stat4num">3 anos</div>
+      <div class="stat-label" id="stat4label">No Mercado Fitness</div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PRODUCTS ========== -->
+<section id="products-section">
+  <div class="section-header">
+    <div class="section-tag">✦ Coleção Exclusiva ✦</div>
+    <h2 class="section-title">NOSSAS <span class="accent">PEÇAS</span></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="filter-bar" id="filterBar">
+    <button class="filter-btn active" data-cat="all">Todos</button>
+    <button class="filter-btn" data-cat="short">Short</button>
+    <button class="filter-btn" data-cat="legging">Legging</button>
+    <button class="filter-btn" data-cat="conjunto">Conjunto</button>
+    <button class="filter-btn" data-cat="macacao">Macacão</button>
+    <button class="filter-btn" data-cat="novidades">Novidades ✨</button>
+  </div>
+  <div class="products-grid" id="productsGrid"></div>
+</section>
+
+<!-- ========== IMPACT BANNER ========== -->
+<section id="impact-banner">
+  <div class="impact-bg-text">PODER</div>
+  <div class="impact-content">
+    <div class="impact-divider"></div>
+    <p class="impact-quote">
+      "Cada peça foi criada para a mulher que treina <span class="pink">com garra</span>,
+      vive com <span class="pink">intensidade</span> e não abre mão do estilo."
+    </p>
+    <div class="impact-sub">— FitStyle, Moda que transforma</div>
+    <div class="impact-divider"></div>
+    <button class="btn-primary" style="margin-top:16px" onclick="document.getElementById('products-section').scrollIntoView({behavior:'smooth'})">
+      Explorar Coleção Completa
+    </button>
+  </div>
+</section>
+
+<!-- ========== TESTIMONIALS ========== -->
+<section id="testimonials">
+  <div class="section-header">
+    <div class="section-tag">✦ Quem já comprou, amou ✦</div>
+    <h2 class="section-title">O QUE NOSSAS <span class="accent">CLIENTES DIZEM</span></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="testimonials-grid" id="testimonialsGrid"></div>
+</section>
+
+<!-- ========== HOW TO ORDER ========== -->
+<section id="how-to-order">
+  <div class="section-header">
+    <div class="section-tag">✦ Simples e Rápido ✦</div>
+    <h2 class="section-title">COMO <span class="accent">COMPRAR</span></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-num">1</div>
+      <div class="step-title">Escolha sua peça</div>
+      <div class="step-desc">Navegue pelo catálogo, escolha o modelo, a cor e o tamanho ideal para você.</div>
+      <div class="step-arrow">›</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">2</div>
+      <div class="step-title">Clique em Comprar</div>
+      <div class="step-desc">Toque no botão verde e seja direcionada diretamente ao nosso WhatsApp.</div>
+      <div class="step-arrow">›</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">3</div>
+      <div class="step-title">Confirme o Pedido</div>
+      <div class="step-desc">Nossa equipe confirma disponibilidade, tirar dúvidas e finaliza seu pedido.</div>
+      <div class="step-arrow">›</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">4</div>
+      <div class="step-title">Receba em Casa</div>
+      <div class="step-desc">Pagamento seguro, envio rápido e rastreamento para você acompanhar a entrega.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== INSTAGRAM FEED ========== -->
+<section id="ig-feed">
+  <div class="section-header">
+    <div class="section-tag">✦ Siga no Instagram ✦</div>
+    <h2 class="section-title">NOS ACOMPANHE <span class="accent">NAS REDES</span></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="ig-feed-grid" id="igFeedGrid"></div>
+  <div class="ig-cta">
+    <a id="ig-follow-link" href="#" class="ig-follow-btn" target="_blank">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" stroke="white" stroke-width="2" fill="none"/><circle cx="12" cy="12" r="4" stroke="white" stroke-width="2" fill="none"/><circle cx="17.5" cy="6.5" r="1.5" fill="white"/></svg>
+      Seguir @fitstyle
+    </a>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="footer-logo">FIT<span>STYLE</span></div>
+  <p class="footer-text">Moda fitness feminina para quem vive a vida em movimento</p>
+  <div class="footer-social">
+    <a id="ig-link-footer" href="#" class="social-icon ig" target="_blank">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" stroke="white" stroke-width="2" fill="none"/><circle cx="12" cy="12" r="4" stroke="white" stroke-width="2" fill="none"/><circle cx="17.5" cy="6.5" r="1.5" fill="white"/></svg>
+    </a>
+    <a id="wa-link-footer" href="#" class="social-icon wa" target="_blank">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.558 4.118 1.532 5.845L.073 23.927a.5.5 0 00.614.614l6.082-1.459A11.944 11.944 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.97 0-3.807-.538-5.381-1.471l-.385-.232-3.99.958.958-3.99-.232-.385A9.956 9.956 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+    </a>
+  </div>
+  <div class="footer-links">
+    <a href="#">Política de Troca</a>
+    <a href="#">Formas de Pagamento</a>
+    <a href="#">Tabela de Medidas</a>
+    <a href="#" onclick="document.getElementById('wa-link').click();return false;">Fale Conosco</a>
+  </div>
+  <p style="font-size:11px;color:rgba(255,255,255,0.2);margin-top:10px;">© 2025 FitStyle — Todos os direitos reservados</p>
+</footer>
+
+<!-- ========== FLOATING TOGGLE BUTTON ========== -->
+<button id="view-toggle-btn" onclick="enterEditMode()">✏️ Modo Editor</button>
+
+<!-- ========== EDIT HINT ========== -->
+<div id="edit-hint">
+  <strong>Dicas de Edição:</strong><br>
+  • Clique em qualquer texto editável para modificar<br>
+  • Use os botões ✏️ nos produtos para editar<br>
+  • Badge dos produtos: clique para editar<br>
+  • ⭐ Depoimentos: textos clicáveis em modo editor
+</div>
+
+<!-- ========== TOAST ========== -->
+<div id="toast">✅ Salvo com sucesso!</div>
+
+<!-- ========== MODALS ========== -->
+
+<!-- Hero Text Modal -->
+<div class="modal-overlay" id="heroModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('heroModal')">✕</button>
+    <h3>Editar Frases Hero</h3>
+    <label>Tag principal</label>
+    <input type="text" id="heroTagInput" placeholder="Nova Coleção 2025">
+    <label>Título (linha 1)</label>
+    <input type="text" id="heroTitleInput" placeholder="VISTA-SE">
+    <label>Destaque / Título linha 2 (cor rosa)</label>
+    <input type="text" id="heroAccentInput" placeholder="PARA VENCER">
+    <label>Subtítulo</label>
+    <input type="text" id="heroSubtitleInput" placeholder="Moda fitness feminina...">
+    <div class="modal-actions">
+      <button class="modal-btn cancel" onclick="closeModal('heroModal')">Cancelar</button>
+      <button class="modal-btn confirm" onclick="applyHeroText()">Aplicar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Instagram Modal -->
+<div class="modal-overlay" id="igModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('igModal')">✕</button>
+    <h3>Link do Instagram</h3>
+    <label>URL ou @perfil</label>
+    <input type="url" id="igInput" placeholder="https://instagram.com/suapagina">
+    <label>Handle exibido (ex: @fitstyle)</label>
+    <input type="text" id="igHandleInput" placeholder="@fitstyle">
+    <div class="modal-actions">
+      <button class="modal-btn cancel" onclick="closeModal('igModal')">Cancelar</button>
+      <button class="modal-btn confirm" onclick="applyIG()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- WhatsApp Modal -->
+<div class="modal-overlay" id="waModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('waModal')">✕</button>
+    <h3>Link do WhatsApp</h3>
+    <label>Número (com código do país)</label>
+    <input type="text" id="waInput" placeholder="5562999999999">
+    <p style="font-size:11px;color:var(--gray);margin-top:-8px;margin-bottom:12px;">Apenas números. Ex: 5562999999999</p>
+    <label>Mensagem padrão (opcional)</label>
+    <input type="text" id="waDefaultMsg" placeholder="Olá! Quero saber mais sobre a coleção FitStyle!">
+    <div class="modal-actions">
+      <button class="modal-btn cancel" onclick="closeModal('waModal')">Cancelar</button>
+      <button class="modal-btn confirm" onclick="applyWA()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Promo Edit Modal -->
+<div class="modal-overlay" id="promoModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('promoModal')">✕</button>
+    <h3>Editar Promoção</h3>
+    <label>% de desconto exibido</label>
+    <input type="number" id="promoPercentInput" placeholder="40" min="1" max="99">
+    <label>Texto da etiqueta da promo</label>
+    <input type="text" id="promoLabelInput" placeholder="⚡ Oferta Relâmpago — Só até meia-noite!">
+    <label>Texto do botão CTA</label>
+    <input type="text" id="promoCTAInput" placeholder="🔥 APROVEITAR AGORA">
+    <label>Contagem regressiva até (hora, minuto)</label>
+    <div class="promo-edit-row">
+      <input type="number" id="promoTargetHour" placeholder="23" min="0" max="23" style="flex:1">
+      <span style="color:var(--gray); font-size:20px; font-weight:700;">:</span>
+      <input type="number" id="promoTargetMin" placeholder="59" min="0" max="59" style="flex:1">
+    </div>
+    <p style="font-size:11px;color:var(--gray);margin-top:-6px;margin-bottom:12px;">Horário alvo da contagem regressiva (formato 24h)</p>
+    <div class="modal-actions">
+      <button class="modal-btn cancel" onclick="closeModal('promoModal')">Cancelar</button>
+      <button class="modal-btn confirm" onclick="applyPromo()">Aplicar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Logo Edit Modal -->
+<div class="modal-overlay" id="logoModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('logoModal')">✕</button>
+    <h3>Nome da Loja</h3>
+    <label>Primeira parte (branco)</label>
+    <input type="text" id="logoPart1" placeholder="FIT">
+    <label>Segunda parte (cor destaque)</label>
+    <input type="text" id="logoPart2" placeholder="STYLE">
+    <label>Cor de destaque</label>
+    <div class="color-row" id="logoColorRow">
+      <div class="color-swatch selected" style="background:#E91E8C" data-color="#E91E8C" onclick="selectLogoColor(this)"></div>
+      <div class="color-swatch" style="background:#FF5722" data-color="#FF5722" onclick="selectLogoColor(this)"></div>
+      <div class="color-swatch" style="background:#FFD600" data-color="#FFD600" onclick="selectLogoColor(this)"></div>
+      <div class="color-swatch" style="background:#00C853" data-color="#00C853" onclick="selectLogoColor(this)"></div>
+      <div class="color-swatch" style="background:#285AEB" data-color="#285AEB" onclick="selectLogoColor(this)"></div>
+      <div class="color-swatch" style="background:#FF6DBF" data-color="#FF6DBF" onclick="selectLogoColor(this)"></div>
+    </div>
+    <div class="modal-actions">
+      <button class="modal-btn cancel" onclick="closeModal('logoModal')">Cancelar</button>
+      <button class="modal-btn confirm" onclick="applyLogo()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Announcement Edit Modal -->
+<div class="modal-overlay" id="announcementModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('announcementModal')">✕</button>
+    <h3>Faixa de Anúncio</h3>
+    <label>Texto da faixa (topo da página)</label>
+    <input type="text" id="announcementInput" placeholder="🔥 FRETE GRÁTIS acima de R$199 • Troca fácil em até 30 dias">
+    <div class="modal-actions">
+      <button class="modal-btn cancel" onclick="closeModal('announcementModal')">Cancelar</button>
+      <button class="modal-btn confirm" onclick="applyAnnouncement()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Share Modal -->
+<div class="modal-overlay" id="shareModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('shareModal')">✕</button>
+    <h3>Compartilhar Página</h3>
+    <p style="font-size:12px;color:var(--gray);margin-bottom:12px;">Baixe o HTML e hospede em netlify.com/drop, tiiny.host ou github.io — depois cole o link aqui!</p>
+    <div class="share-link-box" id="shareUrlBox">Baixe o HTML e suba em um serviço gratuito!</div>
+    <div class="share-platforms">
+      <button class="share-plat-btn ig" onclick="shareIG()">📷 Instagram</button>
+      <button class="share-plat-btn wa" onclick="shareWA()">💬 WhatsApp</button>
+      <button class="share-plat-btn copy" onclick="copyShareLink()">📋 Copiar Link</button>
+    </div>
+    <div style="margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.1);">
+      <p style="font-size:11px;color:var(--gray);margin-bottom:8px;">Já tem o link? Cole aqui:</p>
+      <input type="url" id="customShareUrl" placeholder="https://minhapagina.netlify.app" oninput="updateShareUrl(this.value)">
+    </div>
+  </div>
+</div>
+
+<!-- Add Product Modal -->
+<div class="modal-overlay" id="addProductModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('addProductModal')">✕</button>
+    <h3>Novo Produto</h3>
+    <label>Nome do produto</label>
+    <input type="text" id="newProdName" placeholder="Ex: LEGGING PRO">
+    <label>Descrição</label>
+    <input type="text" id="newProdDesc" placeholder="Ex: Tecido compressão, cintura alta">
+    <label>Preço original (R$)</label>
+    <input type="number" id="newProdOrigPrice" placeholder="199.90" step="0.01">
+    <label>Preço promocional (R$) — deixe vazio se não tiver</label>
+    <input type="number" id="newProdSalePrice" placeholder="149.90" step="0.01">
+    <label>Parcelamento máximo (nº de parcelas)</label>
+    <input type="number" id="newProdInstallments" placeholder="10" min="1" max="24" value="10">
+    <label>Categoria</label>
+    <select id="newProdCat">
+      <option value="all">Geral</option>
+      <option value="short">Short</option>
+      <option value="legging">Legging</option>
+      <option value="conjunto">Conjunto</option>
+      <option value="macacao">Macacão</option>
+      <option value="novidades">Novidades</option>
+    </select>
+    <label>Badge (opcional)</label>
+    <input type="text" id="newProdBadge" placeholder="Ex: NOVO, DESTAQUE">
+    <label>Tamanhos disponíveis (separados por vírgula)</label>
+    <input type="text" id="newProdSizes" placeholder="P, M, G, GG" value="P, M, G, GG">
+    <div class="modal-actions">
+      <button class="modal-btn cancel" onclick="closeModal('addProductModal')">Cancelar</button>
+      <button class="modal-btn confirm" onclick="addNewProduct()">Criar Produto</button>
+    </div>
+  </div>
+</div>
+
+<!-- Price Modal -->
+<div class="modal-overlay" id="priceModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('priceModal')">✕</button>
+    <h3>Editar Preço</h3>
+    <input type="hidden" id="priceModalId">
+    <label>Preço original (R$)</label>
+    <input type="number" id="priceOrigInput" placeholder="199.90" step="0.01">
+    <label>Preço promocional (R$) — deixe vazio para remover promoção</label>
+    <input type="number" id="priceSaleInput" placeholder="149.90" step="0.01">
+    <label>Nº máximo de parcelas sem juros</label>
+    <input type="number" id="priceInstallmentsInput" placeholder="10" min="1" max="24" value="10">
+    <label>Desconto Pix (%)</label>
+    <input type="number" id="pricePixDiscInput" placeholder="5" min="0" max="50" value="5">
+    <div class="modal-actions">
+      <button class="modal-btn cancel" onclick="closeModal('priceModal')">Cancelar</button>
+      <button class="modal-btn confirm" onclick="applyPrice()">Aplicar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Sizes Modal -->
+<div class="modal-overlay" id="sizesModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('sizesModal')">✕</button>
+    <h3>Editar Tamanhos</h3>
+    <input type="hidden" id="sizesModalId">
+    <label>Tamanhos disponíveis (separados por vírgula)</label>
+    <input type="text" id="sizesInput" placeholder="P, M, G, GG, XG">
+    <p style="font-size:11px;color:var(--gray);margin-top:-8px;margin-bottom:12px;">Ex: PP, P, M, G, GG, XG, 34, 36, 38, 40...</p>
+    <div class="modal-actions">
+      <button class="modal-btn cancel" onclick="closeModal('sizesModal')">Cancelar</button>
+      <button class="modal-btn confirm" onclick="applySizes()">Aplicar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Badge Edit Modal -->
+<div class="modal-overlay" id="badgeModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('badgeModal')">✕</button>
+    <h3>Editar Badge do Produto</h3>
+    <input type="hidden" id="badgeModalId">
+    <label>Texto do badge (deixe vazio para remover)</label>
+    <input type="text" id="badgeInput" placeholder="Ex: NOVO, DESTAQUE, PROMOÇÃO">
+    <div class="modal-actions">
+      <button class="modal-btn cancel" onclick="closeModal('badgeModal')">Cancelar</button>
+      <button class="modal-btn confirm" onclick="applyBadge()">Aplicar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Testimonial Add Modal -->
+<div class="modal-overlay" id="testimonialModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('testimonialModal')">✕</button>
+    <h3>Novo Depoimento</h3>
+    <label>Nome da cliente</label>
+    <input type="text" id="testNameInput" placeholder="Ex: Maria Silva">
+    <label>@ Instagram</label>
+    <input type="text" id="testHandleInput" placeholder="@maria.fit">
+    <label>Texto do depoimento</label>
+    <input type="text" id="testTextInput" placeholder="Adorei o produto, qualidade incrível!">
+    <label>Avaliação (estrelas)</label>
+    <select id="testStarsInput">
+      <option value="5">★★★★★ (5 estrelas)</option>
+      <option value="4">★★★★☆ (4 estrelas)</option>
+      <option value="3">★★★☆☆ (3 estrelas)</option>
+    </select>
+    <label>Cor do avatar</label>
+    <div class="color-row" id="testColorRow">
+      <div class="color-swatch selected" style="background:linear-gradient(135deg,#E91E8C,#FF5722)" data-color="linear-gradient(135deg,#E91E8C,#FF5722)" onclick="selectTestColor(this)"></div>
+      <div class="color-swatch" style="background:linear-gradient(135deg,#FF5722,#FFD600)" data-color="linear-gradient(135deg,#FF5722,#FFD600)" onclick="selectTestColor(this)"></div>
+      <div class="color-swatch" style="background:linear-gradient(135deg,#B5006E,#FF6DBF)" data-color="linear-gradient(135deg,#B5006E,#FF6DBF)" onclick="selectTestColor(this)"></div>
+      <div class="color-swatch" style="background:linear-gradient(135deg,#285AEB,#d6249f)" data-color="linear-gradient(135deg,#285AEB,#d6249f)" onclick="selectTestColor(this)"></div>
+    </div>
+    <div class="modal-actions">
+      <button class="modal-btn cancel" onclick="closeModal('testimonialModal')">Cancelar</button>
+      <button class="modal-btn confirm" onclick="addTestimonial()">Adicionar</button>
+    </div>
+  </div>
+</div>
+
+<input type="file" class="file-input-hidden" id="productFileInput" accept="image/*">
+<input type="file" class="file-input-hidden" id="igPostFileInput" accept="image/*">
+
+<script>
+// ========== SLIDES ==========
+const heroSlides = [
+  { url: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=1600&q=80&auto=format&fit=crop', label: 'Treinamento' },
+  { url: 'https://images.unsplash.com/photo-1538805060514-97d9cc17730c?w=1600&q=80&auto=format&fit=crop', label: 'Corrida' },
+  { url: 'https://images.unsplash.com/photo-1518310383802-640c2de311b2?w=1600&q=80&auto=format&fit=crop', label: 'Estilo' },
+  { url: 'https://images.unsplash.com/photo-1506629082955-511b1aa562c8?w=1600&q=80&auto=format&fit=crop', label: 'Yoga' },
+  { url: 'https://images.unsplash.com/photo-1554284126-aa88f22d8b74?w=1600&q=80&auto=format&fit=crop', label: 'Força' },
+  { url: 'https://images.unsplash.com/photo-1544966503-7cc5ac882d5f?w=1600&q=80&auto=format&fit=crop', label: 'Active' }
+];
+
+// ========== DATA ==========
+let products = [
+  { id:1, name:'LEGGING SCULPT PRO', desc:'Tecido compressão, cintura alta modeladora', cat:'legging', badge:'MAIS VENDIDA', sizes:['P','M','G','GG'], img:'', origPrice:189.90, salePrice:129.90, installments:10, pixDisc:5 },
+  { id:2, name:'SHORT POWER RUN', desc:'Secagem rápida, bolso lateral, cós elástico', cat:'short', badge:'DESTAQUE', sizes:['P','M','G','GG'], img:'', origPrice:99.90, salePrice:null, installments:10, pixDisc:5 },
+  { id:3, name:'CONJUNTO INFINITY', desc:'Top + Legging combinados, alça regulável', cat:'conjunto', badge:'NOVO', sizes:['P','M','G'], img:'', origPrice:249.90, salePrice:189.90, installments:10, pixDisc:5 },
+  { id:4, name:'MACACÃO FIT BODY', desc:'Alça cavada, abertura frontal, modelador', cat:'macacao', badge:'', sizes:['P','M','G','GG'], img:'', origPrice:219.90, salePrice:null, installments:10, pixDisc:5 },
+  { id:5, name:'LEGGING NEON VIBES', desc:'Estampa vibrante, tecido premium anticelulite', cat:'novidades', badge:'NOVIDADE ✨', sizes:['P','M','G','GG'], img:'', origPrice:169.90, salePrice:139.90, installments:10, pixDisc:5 },
+  { id:6, name:'SHORT URBAN GIRL', desc:'Estilo casual fitness, bolso interno', cat:'short', badge:'', sizes:['M','G','GG'], img:'', origPrice:89.90, salePrice:null, installments:10, pixDisc:5 },
+];
+
+let testimonials = [
+  { id:1, name:'Ana Paula M.', handle:'@anapaula.fit', text:'Amei demais! A legging sculpt é incrível, modela muito bem e o tecido é de altíssima qualidade. Já é a terceira vez que compro e sempre chega rapidinho.', stars:5, avatarColor:'linear-gradient(135deg,#E91E8C,#FF5722)' },
+  { id:2, name:'Juliana Costa', handle:'@ju.treino', text:'O conjunto infinity é perfeito! Top e legging combinando, parece que foi feito sob medida. Recebi tantos elogios na academia! Super recomendo a FitStyle.', stars:5, avatarColor:'linear-gradient(135deg, #FF5722, #FFD600)' },
+  { id:3, name:'Marina Souza', handle:'@marinasouza_fit', text:'Fiz o primeiro pedido com um pouco de receio, mas superou todas as minhas expectativas. Atendimento ótimo pelo WhatsApp e troca super fácil quando precisei mudar o tamanho.', stars:5, avatarColor:'linear-gradient(135deg, #B5006E, #FF6DBF)' },
+];
+
+let igPhotos = Array(9).fill(null);
+let nextId = 7;
+let nextTestId = 4;
+let editMode = false;
+let currentSlideIndex = 0;
+let totalSlides = heroSlides.length;
+let slideInterval;
+let shareUrl = '';
+let promoTarget = null;
+let selectedLogoColor = '#E91E8C';
+let selectedTestColor = 'linear-gradient(135deg,#E91E8C,#FF5722)';
+let currentEditIgIndex = -1;
+
+const gradients = [
+  'linear-gradient(135deg,#E91E8C,#FF5722)',
+  'linear-gradient(135deg,#FF5722,#FFD600)',
+  'linear-gradient(135deg,#B5006E,#E91E8C)',
+  'linear-gradient(135deg,#FF6DBF,#FF5722)',
+  'linear-gradient(135deg,#1A1A2E,#E91E8C)',
+  'linear-gradient(135deg,#FFD600,#FF5722)',
+];
+const emojis = ['👟','🏋️','💪','🔥','⚡','🌸'];
+
+// ========== COUNTDOWN ==========
+function startCountdown() {
+  function getTarget() {
+    if (promoTarget) return promoTarget;
+    const t = new Date(); t.setHours(23,59,59,999); return t;
+  }
+  function tick() {
+    const diff = getTarget() - new Date();
+    const safe = diff > 0 ? diff : 0;
+    const h = Math.floor(safe / 3600000);
+    const m = Math.floor((safe % 3600000) / 60000);
+    const s = Math.floor((safe % 60000) / 1000);
+    document.getElementById('cdHours').textContent = String(h).padStart(2,'0');
+    document.getElementById('cdMinutes').textContent = String(m).padStart(2,'0');
+    document.getElementById('cdSeconds').textContent = String(s).padStart(2,'0');
+  }
+  tick(); setInterval(tick, 1000);
+}
+
+// ========== SLIDESHOW ==========
+function buildSlideshow() {
+  const container = document.getElementById('bgSlideshow');
+  container.innerHTML = heroSlides.map((slide, i) =>
+    `<div class="bg-slide${i===0?' active':''}" id="bgSlide${i}" style="background-image:url('${slide.url}')" data-index="${i}"></div>`
+  ).join('');
+  document.getElementById('counterTotal').textContent = String(totalSlides).padStart(2,'0');
+  buildDots();
+}
+function updateSlideshow() {
+  document.querySelectorAll('.bg-slide').forEach((s,i) => s.classList.toggle('active', i===currentSlideIndex));
+  document.querySelectorAll('.dot').forEach((d,i) => d.classList.toggle('active', i===currentSlideIndex));
+  document.getElementById('counterCurrent').textContent = String(currentSlideIndex+1).padStart(2,'0');
+}
+function nextSlide() { currentSlideIndex=(currentSlideIndex+1)%totalSlides; updateSlideshow(); }
+function prevSlide() { currentSlideIndex=(currentSlideIndex-1+totalSlides)%totalSlides; updateSlideshow(); }
+function buildDots() {
+  document.getElementById('carouselDots').innerHTML = heroSlides.map((s,i) =>
+    `<div class="dot${i===0?' active':''}" title="${s.label}" onclick="currentSlideIndex=${i};updateSlideshow()"></div>`
+  ).join('');
+}
+function startAutoSlide() { clearInterval(slideInterval); slideInterval=setInterval(nextSlide,5000); }
+function changeSlideImage(e) {
+  const file=e.target.files[0]; if(!file) return;
+  const reader=new FileReader();
+  reader.onload=(ev) => {
+    heroSlides[currentSlideIndex].url=ev.target.result;
+    const slide=document.getElementById(`bgSlide${currentSlideIndex}`);
+    if(slide) slide.style.backgroundImage=`url('${ev.target.result}')`;
+    showToast('✅ Imagem do slide atualizada!');
+  };
+  reader.readAsDataURL(file); e.target.value='';
+}
+
+// ========== IG FEED ==========
+function buildIgFeed() {
+  const colors = ['#E91E8C','#FF5722','#B5006E','#FF6DBF','#FFD600','#1A1A2E'];
+  const icons = ['💪','🏋️','🔥','⚡','🌸','👟','🏃','💥','✨'];
+  const grid = document.getElementById('igFeedGrid');
+  grid.innerHTML = igPhotos.map((photo, i) => {
+    if (photo) {
+      return `<div class="ig-post" style="border:1px solid ${colors[i%colors.length]}33">
+        <img class="ig-post-img" src="${photo}" alt="Post ${i+1}">
+        <div class="ig-post-edit-btn" onclick="triggerIgPhotoChange(${i})"><span>📷</span>TROCAR FOTO</div>
+        <div class="ig-post-overlay">❤️</div>
+      </div>`;
+    }
+    return `<div class="ig-post" style="background:${colors[i%colors.length]}22;border:1px solid ${colors[i%colors.length]}33">
+      <div class="ig-post-placeholder">${icons[i%icons.length]}</div>
+      <div class="ig-post-edit-btn" onclick="triggerIgPhotoChange(${i})"><span>📷</span>ADICIONAR FOTO</div>
+      <div class="ig-post-overlay">❤️</div>
+    </div>`;
+  }).join('');
+}
+
+function triggerIgPhotoChange(idx) {
+  if (!editMode) return;
+  currentEditIgIndex = idx;
+  document.getElementById('igPostFileInput').click();
+}
+
+document.getElementById('igPostFileInput').addEventListener('change', function(e) {
+  const file = e.target.files[0]; if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    igPhotos[currentEditIgIndex] = ev.target.result;
+    buildIgFeed();
+    showToast('✅ Foto do Instagram atualizada!');
+  };
+  reader.readAsDataURL(file); this.value = '';
+});
+
+// ========== FORMAT PRICE ==========
+function fmtPrice(val) { return 'R$ ' + Number(val).toFixed(2).replace('.',','); }
+function calcDiscount(orig, sale) { return Math.round((1 - sale/orig) * 100); }
+
+// ========== RENDER PRODUCTS ==========
+function renderProducts(filter='all') {
+  const grid = document.getElementById('productsGrid');
+  const filtered = filter==='all' ? products : products.filter(p => p.cat===filter);
+  const waHref = document.getElementById('wa-link').href;
+
+  grid.innerHTML = filtered.map((p,i) => {
+    const hasSale = p.salePrice && p.salePrice < p.origPrice;
+    const discPct = hasSale ? calcDiscount(p.origPrice, p.salePrice) : 0;
+    const displayPrice = hasSale ? p.salePrice : p.origPrice;
+    const installments = p.installments || 10;
+    const pixDisc = p.pixDisc !== undefined ? p.pixDisc : 5;
+    const installAmt = (displayPrice/installments).toFixed(2).replace('.',',');
+    const pixMsg = pixDisc > 0 ? ` • Pix com ${pixDisc}% off` : '';
+    const waMsg = encodeURIComponent(`Olá! Tenho interesse no produto: ${p.name}${hasSale ? ' (Promoção: ' + fmtPrice(p.salePrice) + ')' : ''}. Pode me ajudar?`);
+    const waBuyHref = waHref && waHref !== '#' ? waHref.split('?')[0] + `?text=${waMsg}` : `https://wa.me/?text=${waMsg}`;
+
+    return `
+    <div class="product-card" data-id="${p.id}" data-cat="${p.cat}">
+      <div class="product-img-wrap">
+        ${p.img
+          ? `<img class="product-img" src="${p.img}" alt="${p.name}">`
+          : `<div class="product-img-placeholder" style="background:${gradients[i%gradients.length]}">
+              <span class="icon">${emojis[i%emojis.length]}</span>
+              <span>${p.name.split(' ')[0]}</span>
+             </div>`
+        }
+        ${p.badge ? `<div class="product-badge" onclick="openBadgeEdit(${p.id})">${p.badge}</div>` : `<div class="product-badge" onclick="openBadgeEdit(${p.id})" style="display:none;background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.4);font-size:10px;">+ badge</div>`}
+        ${hasSale ? `<div class="discount-badge">-${discPct}%</div>` : ''}
+        <div class="change-img-btn" onclick="triggerProductImgChange(${p.id})">
+          <span>📷</span>TROCAR FOTO
+        </div>
+      </div>
+      <div class="product-body">
+        <div class="product-name" id="pname-${p.id}">${p.name}</div>
+        <div class="product-desc" id="pdesc-${p.id}">${p.desc}</div>
+        <div class="price-block" id="price-${p.id}">
+          ${hasSale ? `<span class="price-original">${fmtPrice(p.origPrice)}</span>` : ''}
+          <span class="price-sale">${fmtPrice(displayPrice)}</span>
+          <button class="price-edit-btn" onclick="openPriceEdit(${p.id})">✏️ preço</button>
+          <span class="price-installment">ou ${installments}x de R$ ${installAmt} sem juros${pixMsg}</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px">
+          <div class="sizes-label" style="margin-bottom:0">Tamanhos disponíveis</div>
+          <button class="sizes-edit-btn" onclick="openSizesEdit(${p.id})">✏️ editar</button>
+        </div>
+        <div class="sizes">${p.sizes.map(s=>`<div class="size-tag" onclick="this.classList.toggle('active')">${s}</div>`).join('')}</div>
+        <a class="buy-wa-btn" href="${waBuyHref}" target="_blank">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.558 4.118 1.532 5.845L.073 23.927a.5.5 0 00.614.614l6.082-1.459A11.944 11.944 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.97 0-3.807-.538-5.381-1.471l-.385-.232-3.99.958.958-3.99-.232-.385A9.956 9.956 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+          Comprar via WhatsApp
+        </a>
+      </div>
+      ${editMode ? `
+      <div class="product-actions">
+        <button class="act-btn edit-name" onclick="editProductName(${p.id})">✏️ Nome</button>
+        <button class="act-btn edit-desc" onclick="editProductDesc(${p.id})">📝 Desc</button>
+        <button class="act-btn edit-photo" onclick="triggerProductImgChange(${p.id})">📷 Foto</button>
+        <button class="act-btn" style="background:rgba(255,214,0,0.12);color:#FFD600;border:1px solid rgba(255,214,0,0.3);" onclick="openPriceEdit(${p.id})">💰 Preço</button>
+        <button class="act-btn" style="background:rgba(220,53,69,0.15);color:#ff6b6b;border:1px solid rgba(220,53,69,0.3);flex:0.5" onclick="deleteProduct(${p.id})">🗑️</button>
+      </div>` : ''}
+    </div>`;
+  }).join('') + (editMode ? `
+    <div class="add-product-card" onclick="openAddProduct()">
+      <span class="plus">+</span>ADICIONAR PRODUTO
+    </div>` : '');
+
+  // Show badge btns in edit mode
+  if (editMode) {
+    document.querySelectorAll('.product-badge').forEach(b => b.style.display = '');
+  }
+}
+
+// ========== TESTIMONIALS ==========
+function renderTestimonials() {
+  const grid = document.getElementById('testimonialsGrid');
+  grid.innerHTML = testimonials.map(t => {
+    const stars = '★'.repeat(t.stars) + '☆'.repeat(5-t.stars);
+    return `
+    <div class="testimonial-card" data-test-id="${t.id}">
+      ${editMode ? `<button class="test-del-btn" onclick="deleteTestimonial(${t.id})">🗑️ Remover</button>` : ''}
+      <div class="stars">${stars}</div>
+      <p class="testimonial-text" ${editMode?`contenteditable="true" onblur="saveTestimonialText(${t.id},this)"`:''}>${t.text}</p>
+      <div class="testimonial-author">
+        <div class="author-avatar" style="background:${t.avatarColor}">${t.name.charAt(0)}</div>
+        <div>
+          <div class="author-name" ${editMode?`contenteditable="true" onblur="saveTestimonialName(${t.id},this)"`:''}>${t.name}</div>
+          <div class="author-handle" ${editMode?`contenteditable="true" onblur="saveTestimonialHandle(${t.id},this)"`:''}>${t.handle}</div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function saveTestimonialText(id, el) { const t=testimonials.find(x=>x.id===id); if(t) t.text=el.textContent; }
+function saveTestimonialName(id, el) { const t=testimonials.find(x=>x.id===id); if(t) { t.name=el.textContent; } }
+function saveTestimonialHandle(id, el) { const t=testimonials.find(x=>x.id===id); if(t) t.handle=el.textContent; }
+function deleteTestimonial(id) { if(!confirm('Remover este depoimento?')) return; testimonials=testimonials.filter(t=>t.id!==id); renderTestimonials(); }
+function openTestimonialAdd() { openModal('testimonialModal'); }
+function addTestimonial() {
+  const name=document.getElementById('testNameInput').value.trim();
+  const handle=document.getElementById('testHandleInput').value.trim();
+  const text=document.getElementById('testTextInput').value.trim();
+  const stars=parseInt(document.getElementById('testStarsInput').value)||5;
+  if(!name||!text){showToast('⚠️ Nome e texto são obrigatórios');return;}
+  testimonials.push({id:nextTestId++,name,handle:handle||'@cliente',text,stars,avatarColor:selectedTestColor});
+  closeModal('testimonialModal');
+  ['testNameInput','testHandleInput','testTextInput'].forEach(id=>document.getElementById(id).value='');
+  renderTestimonials();
+  showToast('⭐ Depoimento adicionado!');
+}
+function selectTestColor(el) {
+  document.querySelectorAll('#testColorRow .color-swatch').forEach(s=>s.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedTestColor = el.dataset.color;
+}
+
+// ========== STATS EDIT ==========
+function enableStatsEdit() {
+  ['stat1num','stat1label','stat2num','stat2label','stat3num','stat3label','stat4num','stat4label'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el) el.contentEditable = editMode ? 'true' : 'false';
+  });
+}
+
+// ========== PRICE EDIT ==========
+function openPriceEdit(id) {
+  const p = products.find(x => x.id === id); if (!p) return;
+  document.getElementById('priceModalId').value = id;
+  document.getElementById('priceOrigInput').value = p.origPrice || '';
+  document.getElementById('priceSaleInput').value = p.salePrice || '';
+  document.getElementById('priceInstallmentsInput').value = p.installments || 10;
+  document.getElementById('pricePixDiscInput').value = p.pixDisc !== undefined ? p.pixDisc : 5;
+  openModal('priceModal');
+}
+function applyPrice() {
+  const id = parseInt(document.getElementById('priceModalId').value);
+  const orig = parseFloat(document.getElementById('priceOrigInput').value);
+  const sale = parseFloat(document.getElementById('priceSaleInput').value);
+  const inst = parseInt(document.getElementById('priceInstallmentsInput').value)||10;
+  const pix = parseInt(document.getElementById('pricePixDiscInput').value)||0;
+  const p = products.find(x => x.id === id);
+  if (!p || isNaN(orig)) { showToast('⚠️ Preço original inválido'); return; }
+  p.origPrice = orig;
+  p.salePrice = isNaN(sale) || sale >= orig ? null : sale;
+  p.installments = inst;
+  p.pixDisc = pix;
+  closeModal('priceModal');
+  renderProducts(getActiveFilter());
+  showToast('💰 Preço atualizado!');
+}
+
+// ========== SIZES EDIT ==========
+function openSizesEdit(id) {
+  const p = products.find(x => x.id === id); if (!p) return;
+  document.getElementById('sizesModalId').value = id;
+  document.getElementById('sizesInput').value = p.sizes.join(', ');
+  openModal('sizesModal');
+}
+function applySizes() {
+  const id = parseInt(document.getElementById('sizesModalId').value);
+  const raw = document.getElementById('sizesInput').value;
+  const sizes = raw.split(',').map(s=>s.trim()).filter(Boolean);
+  const p = products.find(x => x.id === id);
+  if (!p || !sizes.length) { showToast('⚠️ Informe ao menos um tamanho'); return; }
+  p.sizes = sizes;
+  closeModal('sizesModal');
+  renderProducts(getActiveFilter());
+  showToast('📐 Tamanhos atualizados!');
+}
+
+// ========== BADGE EDIT ==========
+function openBadgeEdit(id) {
+  if (!editMode) return;
+  const p = products.find(x => x.id === id); if (!p) return;
+  document.getElementById('badgeModalId').value = id;
+  document.getElementById('badgeInput').value = p.badge || '';
+  openModal('badgeModal');
+}
+function applyBadge() {
+  const id = parseInt(document.getElementById('badgeModalId').value);
+  const badge = document.getElementById('badgeInput').value.trim();
+  const p = products.find(x => x.id === id); if (!p) return;
+  p.badge = badge;
+  closeModal('badgeModal');
+  renderProducts(getActiveFilter());
+  showToast('🏷️ Badge atualizado!');
+}
+
+// ========== PROMO EDIT ==========
+function openPromoEdit() {
+  document.getElementById('promoPercentInput').value = document.getElementById('promoPercent').textContent || '40';
+  document.getElementById('promoLabelInput').value = document.getElementById('promoLabel').textContent || '';
+  document.getElementById('promoCTAInput').value = document.getElementById('promoCTABtn').textContent.trim() || '';
+  if (promoTarget) {
+    document.getElementById('promoTargetHour').value = promoTarget.getHours();
+    document.getElementById('promoTargetMin').value = promoTarget.getMinutes();
+  } else {
+    document.getElementById('promoTargetHour').value = 23;
+    document.getElementById('promoTargetMin').value = 59;
+  }
+  openModal('promoModal');
+}
+function applyPromo() {
+  const pct = document.getElementById('promoPercentInput').value.trim();
+  const label = document.getElementById('promoLabelInput').value.trim();
+  const cta = document.getElementById('promoCTAInput').value.trim();
+  const h = parseInt(document.getElementById('promoTargetHour').value)||23;
+  const m = parseInt(document.getElementById('promoTargetMin').value)||59;
+  if (pct) document.getElementById('promoPercent').textContent = pct;
+  if (label) document.getElementById('promoLabel').textContent = label;
+  if (cta) document.getElementById('promoCTABtn').textContent = cta;
+  const t = new Date(); t.setHours(h, m, 0, 0);
+  if (t < new Date()) t.setDate(t.getDate()+1);
+  promoTarget = t;
+  closeModal('promoModal');
+  showToast('🔥 Promoção atualizada!');
+}
+
+// ========== LOGO EDIT ==========
+function editModeLogoClick() {
+  if (!editMode) return;
+  openLogoEdit();
+}
+function openLogoEdit() {
+  const logoEl = document.getElementById('logo-text');
+  const accentEl = document.getElementById('logo-accent');
+  const full = logoEl.textContent;
+  const accentText = accentEl ? accentEl.textContent : 'STYLE';
+  const part1 = full.replace(accentText,'');
+  document.getElementById('logoPart1').value = part1;
+  document.getElementById('logoPart2').value = accentText;
+  openModal('logoModal');
+}
+function applyLogo() {
+  const p1 = document.getElementById('logoPart1').value.trim().toUpperCase();
+  const p2 = document.getElementById('logoPart2').value.trim().toUpperCase();
+  if (!p1&&!p2) return;
+  const logoEl = document.getElementById('logo-text');
+  logoEl.innerHTML = (p1||'FIT') + `<span id="logo-accent" style="color:${selectedLogoColor}">${p2||'STYLE'}</span>`;
+  document.querySelector('.footer-logo').innerHTML = (p1||'FIT') + `<span style="color:${selectedLogoColor}">${p2||'STYLE'}</span>`;
+  closeModal('logoModal');
+  showToast('🏷️ Nome da loja atualizado!');
+}
+function selectLogoColor(el) {
+  document.querySelectorAll('#logoColorRow .color-swatch').forEach(s=>s.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedLogoColor = el.dataset.color;
+}
+
+// ========== ANNOUNCEMENT EDIT ==========
+function openAnnouncementEdit() {
+  const bar = document.getElementById('announcement-bar');
+  document.getElementById('announcementInput').value = bar.textContent.trim();
+  openModal('announcementModal');
+}
+function applyAnnouncement() {
+  const txt = document.getElementById('announcementInput').value.trim();
+  if (!txt) return;
+  document.getElementById('announcement-bar').innerHTML = `<span class="pulse-dot"></span>${txt}`;
+  closeModal('announcementModal');
+  showToast('📢 Faixa atualizada!');
+}
+
+// ========== FILTERS ==========
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderProducts(btn.dataset.cat);
+  });
+});
+document.querySelectorAll('.nav-cat').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.nav-cat').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('products-section').scrollIntoView({behavior:'smooth'});
+    setTimeout(() => {
+      document.querySelectorAll('.filter-btn').forEach(b => { if(b.dataset.cat===btn.dataset.cat) b.click(); });
+    }, 600);
+  });
+});
+
+// ========== EDIT MODE ==========
+function enterEditMode() {
+  editMode = true;
+  document.body.classList.add('edit-mode');
+  document.getElementById('editor-toolbar').classList.remove('hidden');
+  document.getElementById('topbar').classList.add('with-editor');
+  document.getElementById('view-toggle-btn').style.display = 'none';
+  enableStatsEdit();
+  renderProducts(getActiveFilter());
+  renderTestimonials();
+  buildIgFeed();
+  showToast('✏️ Modo editor ativado!');
+}
+function exitEditMode() {
+  editMode = false;
+  document.body.classList.remove('edit-mode');
+  document.getElementById('editor-toolbar').classList.add('hidden');
+  document.getElementById('topbar').classList.remove('with-editor');
+  document.getElementById('view-toggle-btn').style.display = 'block';
+  enableStatsEdit();
+  renderProducts(getActiveFilter());
+  renderTestimonials();
+  buildIgFeed();
+}
+function getActiveFilter() {
+  const active = document.querySelector('.filter-btn.active');
+  return active ? active.dataset.cat : 'all';
+}
+
+// ========== SAVE ==========
+function saveAndPreview() {
+  try {
+    localStorage.setItem('fitpage_products', JSON.stringify(products));
+    localStorage.setItem('fitpage_testimonials', JSON.stringify(testimonials));
+    localStorage.setItem('fitpage_igphotos', JSON.stringify(igPhotos));
+    localStorage.setItem('fitpage_hero', JSON.stringify({
+      tag: document.getElementById('heroTag').textContent,
+      titleMain: document.getElementById('heroTitle').childNodes[0]?.textContent?.trim() || 'VISTA-SE',
+      accent: document.getElementById('heroAccent').textContent,
+      subtitle: document.getElementById('heroSubtitle').textContent,
+      igLink: document.getElementById('ig-link').href,
+      waLink: document.getElementById('wa-link').href,
+      igHandle: document.getElementById('ig-follow-link').textContent.trim(),
+      announcement: document.getElementById('announcement-bar').innerHTML,
+      promoPercent: document.getElementById('promoPercent').textContent,
+      promoLabel: document.getElementById('promoLabel').textContent,
+      logoHTML: document.getElementById('logo-text').innerHTML,
+      stat1num: document.getElementById('stat1num').textContent,
+      stat1label: document.getElementById('stat1label').textContent,
+      stat2num: document.getElementById('stat2num').textContent,
+      stat2label: document.getElementById('stat2label').textContent,
+      stat3num: document.getElementById('stat3num').textContent,
+      stat3label: document.getElementById('stat3label').textContent,
+      stat4num: document.getElementById('stat4num').textContent,
+      stat4label: document.getElementById('stat4label').textContent,
+    }));
+    showToast('💾 Tudo salvo com sucesso!');
+    setTimeout(() => { exitEditMode(); window.scrollTo({top:0,behavior:'smooth'}); }, 1200);
+  } catch(e) { showToast('⚠️ Erro ao salvar (imagens grandes demais para localStorage)'); }
+}
+function restoreSavedData() {
+  try {
+    const prods = localStorage.getItem('fitpage_products');
+    if (prods) products = JSON.parse(prods);
+    const tests = localStorage.getItem('fitpage_testimonials');
+    if (tests) testimonials = JSON.parse(tests);
+    const ig = localStorage.getItem('fitpage_igphotos');
+    if (ig) igPhotos = JSON.parse(ig);
+    const hero = localStorage.getItem('fitpage_hero');
+    if (hero) {
+      const h = JSON.parse(hero);
+      if (h.tag) document.getElementById('heroTag').textContent = h.tag;
+      if (h.accent) document.getElementById('heroAccent').textContent = h.accent;
+      if (h.subtitle) document.getElementById('heroSubtitle').textContent = h.subtitle;
+      if (h.announcement) document.getElementById('announcement-bar').innerHTML = h.announcement;
+      if (h.promoPercent) document.getElementById('promoPercent').textContent = h.promoPercent;
+      if (h.promoLabel) document.getElementById('promoLabel').textContent = h.promoLabel;
+      if (h.logoHTML) document.getElementById('logo-text').innerHTML = h.logoHTML;
+      if (h.igLink && h.igLink !== '#') {
+        document.getElementById('ig-link').href = h.igLink;
+        document.getElementById('ig-link-footer').href = h.igLink;
+        document.getElementById('ig-follow-link').href = h.igLink;
+      }
+      if (h.igHandle) document.getElementById('ig-follow-link').innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="white"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" stroke="white" stroke-width="2" fill="none"/><circle cx="12" cy="12" r="4" stroke="white" stroke-width="2" fill="none"/><circle cx="17.5" cy="6.5" r="1.5" fill="white"/></svg> ${h.igHandle}`;
+      if (h.waLink && h.waLink !== '#') {
+        document.getElementById('wa-link').href = h.waLink;
+        document.getElementById('wa-link-footer').href = h.waLink;
+      }
+      ['stat1num','stat1label','stat2num','stat2label','stat3num','stat3label','stat4num','stat4label'].forEach(id=>{
+        if(h[id]) { const el=document.getElementById(id); if(el) el.textContent=h[id]; }
+      });
+    }
+  } catch(e){ console.warn('Erro ao restaurar dados:', e); }
+}
+
+// ========== PRODUCT ACTIONS ==========
+function triggerProductImgChange(id) {
+  const inp = document.getElementById('productFileInput');
+  inp.onchange = (e) => {
+    const file=e.target.files[0]; if(!file) return;
+    const reader=new FileReader();
+    reader.onload=(ev)=>{ const p=products.find(x=>x.id===id); if(p){p.img=ev.target.result;renderProducts(getActiveFilter());showToast('📷 Foto atualizada!');} };
+    reader.readAsDataURL(file); inp.value='';
+  };
+  inp.click();
+}
+function editProductName(id) {
+  const el=document.getElementById(`pname-${id}`); if(!el) return;
+  const newName=prompt('Novo nome do produto:',el.textContent);
+  if(newName&&newName.trim()){
+    const p=products.find(x=>x.id===id);
+    if(p){p.name=newName.trim().toUpperCase();renderProducts(getActiveFilter());showToast('✅ Nome atualizado!');}
+  }
+}
+function editProductDesc(id) {
+  const el=document.getElementById(`pdesc-${id}`); if(!el) return;
+  const newDesc=prompt('Nova descrição:',el.textContent);
+  if(newDesc&&newDesc.trim()){
+    const p=products.find(x=>x.id===id);
+    if(p){p.desc=newDesc.trim();renderProducts(getActiveFilter());showToast('✅ Descrição atualizada!');}
+  }
+}
+function deleteProduct(id) {
+  if(!confirm('Remover este produto?')) return;
+  products=products.filter(p=>p.id!==id);
+  renderProducts(getActiveFilter());
+}
+function openAddProduct() { openModal('addProductModal'); }
+function addNewProduct() {
+  const name=document.getElementById('newProdName').value.trim();
+  const desc=document.getElementById('newProdDesc').value.trim();
+  const cat=document.getElementById('newProdCat').value;
+  const badge=document.getElementById('newProdBadge').value.trim();
+  const origPrice=parseFloat(document.getElementById('newProdOrigPrice').value)||99.90;
+  const saleRaw=parseFloat(document.getElementById('newProdSalePrice').value);
+  const salePrice=isNaN(saleRaw)||saleRaw>=origPrice?null:saleRaw;
+  const installments=parseInt(document.getElementById('newProdInstallments').value)||10;
+  const sizesRaw=document.getElementById('newProdSizes').value||'P, M, G, GG';
+  const sizes=sizesRaw.split(',').map(s=>s.trim()).filter(Boolean);
+  if(!name){showToast('⚠️ Digite o nome do produto');return;}
+  products.push({id:nextId++,name:name.toUpperCase(),desc,cat,badge,sizes,img:'',origPrice,salePrice,installments,pixDisc:5});
+  closeModal('addProductModal');
+  ['newProdName','newProdDesc','newProdBadge','newProdOrigPrice','newProdSalePrice'].forEach(id=>document.getElementById(id).value='');
+  renderProducts(getActiveFilter());
+  showToast('✅ Produto adicionado!');
+}
+
+// ========== MODALS ==========
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+
+function openHeroTextEdit() {
+  document.getElementById('heroTagInput').value=document.getElementById('heroTag').textContent;
+  document.getElementById('heroAccentInput').value=document.getElementById('heroAccent').textContent;
+  document.getElementById('heroSubtitleInput').value=document.getElementById('heroSubtitle').textContent;
+  openModal('heroModal');
+}
+function applyHeroText() {
+  const tag=document.getElementById('heroTagInput').value.trim();
+  const title=document.getElementById('heroTitleInput').value.trim();
+  const accent=document.getElementById('heroAccentInput').value.trim();
+  const sub=document.getElementById('heroSubtitleInput').value.trim();
+  if(tag) document.getElementById('heroTag').textContent=tag;
+  if(accent) document.getElementById('heroAccent').textContent=accent;
+  if(sub) document.getElementById('heroSubtitle').textContent=sub;
+  if(title){
+    const ht=document.getElementById('heroTitle');
+    ht.innerHTML=title+'\n<span class="accent" id="heroAccent">'+(accent||document.getElementById('heroAccent').textContent)+'</span>';
+  }
+  closeModal('heroModal'); showToast('✅ Frases atualizadas!');
+}
+function editInstagram(){
+  document.getElementById('igInput').value=document.getElementById('ig-link').href!=='#'?document.getElementById('ig-link').href:'';
+  document.getElementById('igHandleInput').value=document.getElementById('ig-follow-link').textContent.trim();
+  openModal('igModal');
+}
+function applyIG(){
+  let val=document.getElementById('igInput').value.trim(); if(!val) return;
+  if(!val.startsWith('http')) val='https://instagram.com/'+val.replace('@','');
+  const handle=document.getElementById('igHandleInput').value.trim()||'@fitstyle';
+  document.getElementById('ig-link').href=val;
+  document.getElementById('ig-link-footer').href=val;
+  document.getElementById('ig-follow-link').href=val;
+  document.getElementById('ig-follow-link').innerHTML=`<svg width="20" height="20" viewBox="0 0 24 24" fill="white"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" stroke="white" stroke-width="2" fill="none"/><circle cx="12" cy="12" r="4" stroke="white" stroke-width="2" fill="none"/><circle cx="17.5" cy="6.5" r="1.5" fill="white"/></svg> ${handle}`;
+  closeModal('igModal'); showToast('✅ Instagram atualizado!');
+}
+function editWhatsapp(){
+  const cur=document.getElementById('wa-link').href;
+  const num=cur.replace('https://wa.me/','').split('?')[0];
+  document.getElementById('waInput').value=num!=='#'?num:'';
+  openModal('waModal');
+}
+function applyWA(){
+  const num=document.getElementById('waInput').value.trim().replace(/\D/g,''); if(!num) return;
+  const defaultMsg=document.getElementById('waDefaultMsg').value.trim()||'Olá! Quero saber mais sobre a coleção!';
+  const url=`https://wa.me/${num}?text=${encodeURIComponent(defaultMsg)}`;
+  document.getElementById('wa-link').href=url;
+  document.getElementById('wa-link-footer').href=url;
+  document.getElementById('heroWaBtn').onclick=()=>window.open(url,'_blank');
+  closeModal('waModal'); showToast('✅ WhatsApp atualizado!'); renderProducts(getActiveFilter());
+}
+
+// ========== SHARE ==========
+function openShareModal(){openModal('shareModal');}
+function updateShareUrl(url){shareUrl=url;document.getElementById('shareUrlBox').textContent=url||'Cole seu link acima!';}
+function shareIG(){showToast('💡 Copie o link e cole nos Stories ou Bio!');navigator.clipboard.writeText(shareUrl||window.location.href).catch(()=>{});}
+function shareWA(){const u=shareUrl||window.location.href;window.open(`https://wa.me/?text=${encodeURIComponent('Confira nossa coleção fitness! 💪🔥 '+u)}`, '_blank');}
+function copyShareLink(){const u=shareUrl||window.location.href;navigator.clipboard.writeText(u).then(()=>showToast('📋 Link copiado!')).catch(()=>prompt('Copie:',u));}
+
+// ========== DOWNLOAD ==========
+function downloadHTML(){
+  const html=document.documentElement.outerHTML;
+  const blob=new Blob([html],{type:'text/html;charset=utf-8'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob); a.download='fitstyle_pagina.html'; a.click();
+  URL.revokeObjectURL(a.href); showToast('⬇️ Download iniciado!');
+}
+
+// ========== TOAST ==========
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+// ========== EDIT TEXTS (Hero) ==========
+function toggleEditTexts(){
+  const el=document.getElementById('heroSubtitle');
+  const isEditable=el.contentEditable==='true';
+  ['heroTag','heroSubtitle'].forEach(id=>{const e=document.getElementById(id);if(e)e.contentEditable=isEditable?'false':'true';});
+  showToast(isEditable?'🔒 Edição inline desativada':'✏️ Clique nos textos do hero para editar!');
+}
+
+// ========== INIT ==========
+buildSlideshow();
+startAutoSlide();
+startCountdown();
+restoreSavedData();
+renderProducts();
+renderTestimonials();
+buildIgFeed();
+
+// Hero WA button
+document.getElementById('heroWaBtn').addEventListener('click', () => {
+  const href = document.getElementById('wa-link').href;
+  if (href && href !== '#') window.open(href, '_blank');
+  else showToast('⚠️ Configure o WhatsApp no Modo Editor!');
+});
+
+// Pause slide on hero hover
+document.getElementById('hero').addEventListener('mouseenter', ()=>clearInterval(slideInterval));
+document.getElementById('hero').addEventListener('mouseleave', ()=>startAutoSlide());
+
+// Close modals on overlay click
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', (e) => { if(e.target===overlay) overlay.classList.remove('open'); });
+});
+</script>
+</body>
+</html>
